@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Skaarvi Digital Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+        .auth-container {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .auth-form-side { padding: 50px 40px; display: flex; flex-direction: column; justify-content: center;}
+        .auth-content-side { 
+            padding: 50px 40px; 
+            background: linear-gradient(135deg, rgba(109,40,217,0.1) 0%, rgba(14,165,233,0.1) 100%); 
+            display: flex; flex-direction: column; justify-content: center; text-align: left;
+            border-right: 1px solid var(--border-color);
+        }
+        @media (max-width: 768px) {
+            .auth-container { grid-template-columns: 1fr; max-width: 450px; }
+            .auth-content-side { display: none; }
+        }
+        .auth-logo { font-size: 2.5rem; font-weight: 800; font-family: var(--font-heading); margin-bottom: 20px;}
+        .auth-container p { color: var(--text-muted); margin-bottom: 30px;}
+        .auth-form .form-group { text-align: left; }
+        .auth-footer { margin-top: 30px; font-size: 0.95rem; color: var(--text-muted);}
+        .auth-footer a { color: var(--accent-secondary); font-weight: 500;}
+        .auth-footer a:hover { text-decoration: underline; }
+        
+        .home-back { position: absolute; top: 30px; left: 30px; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+        .home-back:hover { color: var(--accent-secondary); }
+    </style>
+</head>
+<body class="dark-theme">
+    
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2" style="left: auto; right: -10%;"></div>
+
+    <a href="index.html" class="home-back">← Back to Home</a>
+    
+    <!-- Theme Toggle at top right -->
+    <button class="theme-toggle" id="themeToggle" style="position: absolute; top: 25px; right: 30px;">☀️</button>
+    <button class="theme-toggle" id="mobileThemeToggle" style="display:none;">☀️</button> <!-- For script compatibility -->
+
+    <div class="auth-wrapper">
+        <div class="glass-panel auth-container slide-up">
+            <div class="auth-content-side">
+                <h2 style="font-size: 2rem; margin-bottom: 20px;">Welcome Back! 👋</h2>
+                <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; line-height: 1.6;">Log in to continue your learning journey and access your enrolled courses.</p>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px; color: var(--text-main);">✔️ Resume exactly where you left off</li>
+                    <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px; color: var(--text-main);">✔️ 1-on-1 mentorship access</li>
+                    <li style="margin-bottom: 15px; display: flex; align-items: center; gap: 10px; color: var(--text-main);">✔️ Join private VIP groups</li>
+                </ul>
+            </div>
+            
+            <div class="auth-form-side">
+                <div class="auth-logo" style="margin-bottom: 20px; display:inline-flex; align-items:center;"><img src="skaarvi_logo.png" alt="Skaarvi" style="height: 60px; object-fit: contain;"></div>
+                <h2>Login to Account</h2>
+                <p>Enter your details to access your courses.</p>
+                
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 24px; font-size: 0.9rem;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" style="color: var(--accent-secondary);">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 shine-effect">Sign In</button>
+                </form>
+                
+                <div class="auth-footer">
+                    Don't have an account? <a href="register.html">Register here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal script logic for Theme Toggle on this page -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeBtn = document.getElementById('themeToggle');
+            const body = document.body;
+            if (localStorage.getItem('skaarviTheme') === 'light') {
+                body.classList.replace('dark-theme', 'light-theme');
+                themeBtn.innerText = '🌙';
+            }
+            themeBtn.addEventListener('click', () => {
+                if (body.classList.contains('dark-theme')) {
+                    body.classList.replace('dark-theme', 'light-theme');
+                    localStorage.setItem('skaarviTheme', 'light');
+                    themeBtn.innerText = '🌙';
+                } else {
+                    body.classList.replace('light-theme', 'dark-theme');
+                    localStorage.setItem('skaarviTheme', 'dark');
+                    themeBtn.innerText = '☀️';
+                }
+            });
+            
+            // Simulation
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button');
+                btn.innerText = 'Logging in...';
+                setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Skaarvi Digital Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme dashboard-body">
+
+    <div class="bg-blob blob-1"></div>
+    
+    <!-- Dashboard Layout Wrapper -->
+    <div class="dashboard-wrapper" style="display: flex; min-height: 100vh;">
+        
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar glass-panel" style="width: 250px; border-radius: 0; border-right: 1px solid var(--border-color); display: flex; flex-direction: column;">
+            <div style="padding: 2rem 1.5rem; text-align: center; border-bottom: 1px solid var(--border-color);">
+                <a href="index.html" class="logo" style="margin: 0;">Skaarvi<span class="dot">.</span></a>
+            </div>
+            
+            <nav style="flex: 1; padding: 1.5rem;">
+                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem;" class="dash-nav">
+                    <li><a href="#" class="dash-link active" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; font-weight: 500;">📊 My Dashboard</a></li>
+                    <li><a href="#" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; font-weight: 500;">📚 My Courses</a></li>
+                    <li><a href="#" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; font-weight: 500;">🏆 Certificates</a></li>
+                    <li><a href="#" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; font-weight: 500;">⚙️ Settings</a></li>
+                    <li><a href="dashboard-contact.html" class="dash-link" style="display: block; padding: 0.8rem 1rem; border-radius: 8px; font-weight: 500;">📞 Contact Support</a></li>
+                </ul>
+            </nav>
+            
+            <div style="padding: 1.5rem; border-top: 1px solid var(--border-color);">
+                <a href="index.html" style="display: block; color: var(--danger-color); font-weight: 500; text-decoration: none;">🚪 Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main" style="flex: 1; display: flex; flex-direction: column;">
+            <!-- Topbar -->
+            <header style="padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color);" class="glass-panel">
+                <button class="mobile-sidebar-toggle" id="sidebarToggle" style="display: none; background: none; border: none; color: var(--text-color); font-size: 1.5rem;">☰</button>
+                <h2 style="font-size: 1.5rem; margin: 0;">Welcome back, Student! 👋</h2>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">☀️</button>
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;">
+                        ST
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Area -->
+            <div style="padding: 2rem; overflow-y: auto;">
+                
+                <!-- Overview Stats -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+                    <div class="glass-panel" style="padding: 1.5rem; text-align: center;">
+                        <span style="font-size: 2rem;">2</span>
+                        <p style="color: var(--text-muted); margin-top: 0.5rem;">Enrolled Courses</p>
+                    </div>
+                    <div class="glass-panel" style="padding: 1.5rem; text-align: center;">
+                        <span style="font-size: 2rem;">1</span>
+                        <p style="color: var(--text-muted); margin-top: 0.5rem;">Completed</p>
+                    </div>
+                    <div class="glass-panel" style="padding: 1.5rem; text-align: center;">
+                        <span style="font-size: 2rem;">15</span>
+                        <p style="color: var(--text-muted); margin-top: 0.5rem;">Lessons Watched</p>
+                    </div>
+                </div>
+
+                <!-- Recent Courses Grid -->
+                <h3 style="margin-bottom: 1.5rem;">Continue Learning</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem;">
+                    
+                    <!-- Course Item -->
+                    <div class="course-card glass-panel" style="display: flex; flex-direction: column;">
+                        <div class="course-img" style="background: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%); height: 120px;">
+                        </div>
+                        <div class="course-content" style="flex: 1; padding: 1.5rem;">
+                            <h4 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Facebook Ads Mastery</h4>
+                            <div style="margin-top: 1rem;">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--text-muted);">
+                                    <span>Progress</span>
+                                    <span>45%</span>
+                                </div>
+                                <div style="width: 100%; height: 6px; background: var(--card-bg-hover); border-radius: 3px; overflow: hidden;">
+                                    <div style="width: 45%; height: 100%; background: var(--primary-color);"></div>
+                                </div>
+                            </div>
+                            <a href="course-detail.html" class="btn btn-primary w-100" style="margin-top: 1.5rem; padding: 0.6rem;">Continue</a>
+                        </div>
+                    </div>
+
+                    <!-- Course Item -->
+                    <div class="course-card glass-panel" style="display: flex; flex-direction: column;">
+                        <div class="course-img" style="background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); height: 120px;">
+                        </div>
+                        <div class="course-content" style="flex: 1; padding: 1.5rem;">
+                            <h4 style="margin-bottom: 0.5rem; font-size: 1.2rem;">Amazon Affiliate Marketing</h4>
+                            <div style="margin-top: 1rem;">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--text-muted);">
+                                    <span>Progress</span>
+                                    <span>10%</span>
+                                </div>
+                                <div style="width: 100%; height: 6px; background: var(--card-bg-hover); border-radius: 3px; overflow: hidden;">
+                                    <div style="width: 10%; height: 100%; background: var(--primary-color);"></div>
+                                </div>
+                            </div>
+                            <a href="course-detail.html" class="btn btn-outline w-100" style="margin-top: 1.5rem; padding: 0.6rem;">Continue</a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

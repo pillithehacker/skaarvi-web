@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses | Skaarvi Digital Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-header { padding: 120px 0 60px; text-align: center; }
+        .course-detail-card { 
+            display: grid; grid-template-columns: 1fr 2fr; gap: 40px; 
+            margin-bottom: 40px; padding: 40px; align-items: center;
+        }
+        .course-meta { margin-bottom: 20px; font-size: 0.9rem; color: var(--text-muted); display: flex; gap: 15px;}
+        .course-features { list-style: none; margin: 20px 0;}
+        .course-features li { margin-bottom: 10px; display: flex; align-items: center; gap: 8px;}
+        .course-features li::before { content: '✓'; color: var(--accent-secondary); font-weight: bold;}
+        
+        @media (max-width: 992px) {
+            .course-detail-card { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+
+    <!-- Background Blobs -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo" style="display:inline-flex; align-items:center;"><img src="skaarvi_logo.png" alt="Skaarvi" style="height: 48px; object-fit: contain;"></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="courses.html" class="active">Courses</a>
+                <a href="index.html#packages">Packages</a>
+                <a href="index.html#faq">FAQ</a>
+            </div>
+            <div class="nav-auth">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">☀️</button>
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="register.html" class="btn btn-primary shine-effect">Register</a>
+            </div>
+            <div class="mobile-menu-container">
+                <button class="theme-toggle mobile-theme-btn" id="mobileThemeToggle">☀️</button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="index.html#packages">Packages</a>
+        <a href="index.html#faq">FAQ</a>
+        <div class="mobile-auth">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="register.html" class="btn btn-primary">Register</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header container reveal">
+        <div class="badge">Master New Skills</div>
+        <h1 style="font-size: 3.5rem; margin-top:15px;">Explore All <span class="text-gradient">Courses</span></h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 15px auto;">Browse our premium digital marketing courses designed for beginners and experts looking to scale their income.</p>
+    </header>
+
+    <!-- Detailed Courses Section -->
+    <section class="container" style="padding-bottom: 100px;">
+        
+        <!-- Course 1 -->
+        <div class="glass-panel course-detail-card reveal">
+            <div class="course-img" style="background: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%); height: 100%; min-height: 250px; border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: white;">
+                <span>FB Ads Mastery</span>
+            </div>
+            <div>
+                <span class="badge" style="margin-bottom: 10px;">Bestseller</span>
+                <h2 style="font-size: 2rem; margin-bottom: 10px;">Facebook Ads Mastery</h2>
+                <div class="course-meta">
+                    <span>⏱️ 15 Hours</span>
+                    <span>🎓 500+ Enrolled</span>
+                    <span>⭐ 4.9/5 Rating</span>
+                </div>
+                <p>Learn step-by-step how to launch highly profitable Facebook and Instagram Ads from scratch. Stop wasting money on bad ads and start generating high-quality leads.</p>
+                <ul class="course-features">
+                    <li>Setting up Business Manager securely</li>
+                    <li>Audience Research & Laser Targeting</li>
+                    <li>Writing Ad Copy that Converts</li>
+                    <li>Scaling Campaigns & Retargeting</li>
+                    <li>Reading metrics (ROAS, CPC, CTR)</li>
+                </ul>
+                <div style="display: flex; gap: 20px; align-items: center; margin-top: 30px;">
+                    <span style="font-size: 2rem; font-family: var(--font-heading); font-weight: 800;">₹1,499</span>
+                    <a href="course-detail.html" class="btn btn-primary btn-lg shine-effect">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course 2 -->
+        <div class="glass-panel course-detail-card reveal">
+            <div class="course-img" style="background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%); height: 100%; min-height: 250px; border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: white;">
+                <span>Amazon Affiliate</span>
+            </div>
+            <div>
+                <span class="badge" style="margin-bottom: 10px;">Passive Income</span>
+                <h2 style="font-size: 2rem; margin-bottom: 10px;">Amazon Affiliate Marketing</h2>
+                <div class="course-meta">
+                    <span>⏱️ 12 Hours</span>
+                    <span>🎓 350+ Enrolled</span>
+                    <span>⭐ 4.8/5 Rating</span>
+                </div>
+                <p>Generate passive income by promoting Amazon products using proven strategies without needing your own inventory or products.</p>
+                <ul class="course-features">
+                    <li>Niche Selection & Product Research</li>
+                    <li>Setting up your Affiliate Account right</li>
+                    <li>Creating high-converting content pages</li>
+                    <li>Driving targeted free traffic (SEO)</li>
+                    <li>Scaling commissions systematically</li>
+                </ul>
+                <div style="display: flex; gap: 20px; align-items: center; margin-top: 30px;">
+                    <span style="font-size: 2rem; font-family: var(--font-heading); font-weight: 800;">₹1,999</span>
+                    <a href="course-detail.html" class="btn btn-primary btn-lg shine-effect">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course 3 -->
+        <div class="glass-panel course-detail-card reveal">
+            <div class="course-img" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); height: 100%; min-height: 250px; border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: white;">
+                <span>Insta Growth</span>
+            </div>
+            <div>
+                <span class="badge" style="margin-bottom: 10px;">Trending</span>
+                <h2 style="font-size: 2rem; margin-bottom: 10px;">Instagram Growth Strategy</h2>
+                <div class="course-meta">
+                    <span>⏱️ 10 Hours</span>
+                    <span>🎓 800+ Enrolled</span>
+                    <span>⭐ 4.9/5 Rating</span>
+                </div>
+                <p>Master the Instagram algorithm, grow your followers organically with Reels and Carousels, and monetize your content like a professional influencer.</p>
+                <ul class="course-features">
+                    <li>Optimizing Profile for Search & Conversions</li>
+                    <li>Content Calendar & Hooks formulation</li>
+                    <li>Viral Reels Strategies (Audio, Editing)</li>
+                    <li>Building deep community engagement</li>
+                    <li>Sponsorship & Monetization tactics</li>
+                </ul>
+                <div style="display: flex; gap: 20px; align-items: center; margin-top: 30px;">
+                    <span style="font-size: 2rem; font-family: var(--font-heading); font-weight: 800;">₹1,299</span>
+                    <a href="course-detail.html" class="btn btn-primary btn-lg shine-effect">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>Skaarvi<span class="dot">.</span></h2>
+                    <p>Empowering individuals with next-generation digital skills to unlock their true potential.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="courses.html">Courses</a></li>
+                        <li><a href="index.html#packages">Packages</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="index.html#faq">FAQ's</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contacts</h3>
+                    <ul>
+                        <li><a href="https://wa.me/+918885490091">WhatsApp: +918885490091</a></li>
+                        <li><a href="mailto:info@skaarvi.com">Email: info@skaarvi.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 All Rights Reserved by Skaarvi Digital Academy.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to Top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
